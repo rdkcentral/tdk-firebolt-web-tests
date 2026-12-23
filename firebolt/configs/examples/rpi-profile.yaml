@@ -1,0 +1,65 @@
+##########################################################################
+# If not stated otherwise in this file or this component's Licenses.txt
+# file the following copyright and licenses apply:
+#
+# Copyright 2026 RDK Management
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+# http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#########################################################################
+
+configuration:
+  - mode: SDK
+  - firebolt_probe_method: device.uid
+  # Comma-separated, case-insensitive matches on case ID, name or module tag.
+  # Leave empty or omit to run all cases within the script's scope.
+  - firebolt_test_filter: "" 
+
+device_credentials:
+      - username : root
+      - password : ""
+      - ssh_port : 22
+
+framework:
+      - package_mount_path : /tmp/mounts
+      - binary_installed_path : /opt/
+
+firebolt:
+      - port : 3473
+
+device:
+      - thunderPort : 9998
+      - deviceClass: stb
+      - chipsetId: <chipset id>
+      - osName: <os name>
+      - osVersion: <os version>
+      - hdr10: false
+      - hdr10Plus: false
+      - dolbyVision: false
+      - hlg: false
+      - dolbyAtmosExperienceAvailable: false
+
+display:
+      - maxResolution: 1920x1080
+      - size: <display size>
+advertising:
+      - ifaType : sessionid
+      - lmt : 1
+
+actions:
+      - startIntent : '{"action":"home","context":{"source":"device"}}'
+      - startAction : home
+      - startSource : device
+
+#Uncomment this section to skip specific test cases.
+#skip:
+#  - "Lifecycle2.close": API will close the application.
