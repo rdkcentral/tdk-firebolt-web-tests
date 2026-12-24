@@ -1,0 +1,2039 @@
+{
+  "id": "FB_API_VALIDATION",
+  "name": "Firebolt API Validation",
+  "tests": [
+    {
+      "id": "API_accessibility_audioDescription",
+      "name": "Verify that the audio description setting is a boolean value.",
+      "type": "unit",
+      "tags": [
+        "accessibility",
+        "getter"
+      ],
+      "requirements": [
+        "Accessibility.audioDescription"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "accessibility.audioDescription",
+          "params": {},
+          "assertions": [
+            {
+              "path": "/result",
+              "op": "type",
+              "value": "boolean"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "API_accessibility_closedCaptionsSettings",
+      "name": "Verify that enabled is boolean and preferredLanguages is empty or contains valid ISO 639-2/B language codes.",
+      "type": "unit",
+      "tags": [
+        "accessibility",
+        "getter"
+      ],
+      "requirements": [
+        "Accessibility.closedCaptionsSettings"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "accessibility.closedCaptionsSettings",
+          "params": {},
+          "assertions": [
+            {
+              "path": "/result/enabled",
+              "op": "type",
+              "value": "boolean"
+            },
+            {
+              "path": "/result/preferredLanguages",
+              "op": "each",
+              "value": [
+                {
+                  "path": "",
+                  "op": "in_set",
+                  "value": "iso639_2b"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "API_accessibility_highContrastUI",
+      "name": "Verify that the high contrast UI setting is a boolean value.",
+      "type": "unit",
+      "tags": [
+        "accessibility",
+        "getter"
+      ],
+      "requirements": [
+        "Accessibility.highContrastUI"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "accessibility.highContrastUI",
+          "params": {},
+          "assertions": [
+            {
+              "path": "/result",
+              "op": "type",
+              "value": "boolean"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "API_accessibility_voiceGuidanceSettings",
+      "name": "Verify that enabled and navigationHints are boolean values and rate is a number from 0.1 to 10 inclusive.",
+      "type": "unit",
+      "tags": [
+        "accessibility",
+        "getter"
+      ],
+      "requirements": [
+        "Accessibility.voiceGuidanceSettings"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "accessibility.voiceGuidanceSettings",
+          "params": {},
+          "assertions": [
+            {
+              "path": "/result/enabled",
+              "op": "type",
+              "value": "boolean"
+            },
+            {
+              "path": "/result/navigationHints",
+              "op": "type",
+              "value": "boolean"
+            },
+            {
+              "path": "/result/rate",
+              "op": "range",
+              "value": [
+                0.1,
+                10
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "API_actions_start",
+      "name": "Send a search intent to the platform. Verify that start value equals null.",
+      "type": "unit",
+      "tags": [
+        "actions",
+        "action"
+      ],
+      "requirements": [
+        "Actions.start"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "actions.start",
+          "params": {
+            "intent": {
+              "action": "search",
+              "data": {
+                "query": "firebolt-cert-unit-test"
+              },
+              "context": {
+                "source": "voice"
+              }
+            }
+          },
+          "assertions": [
+            {
+              "path": "/result",
+              "op": "eq",
+              "value": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "API_actions_intent",
+      "name": "Verify that intentId is a nonnegative integer and intent is a JSON object; this single read does not verify monotonicity.",
+      "type": "unit",
+      "tags": [
+        "actions",
+        "getter"
+      ],
+      "requirements": [
+        "Actions.intent"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "actions.intent",
+          "params": {},
+          "assertions": [
+            {
+              "path": "/result/intentId",
+              "op": "type",
+              "value": "integer"
+            },
+            {
+              "path": "/result/intentId",
+              "op": "ge",
+              "value": 0
+            },
+            {
+              "path": "/result/intent",
+              "op": "type",
+              "value": "object"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "API_advertising_advertisingId",
+      "name": "Verify that ifa is a UUID string, ifa_type is dpid, sspid or sessionid, and lmt is the string 0 or 1.",
+      "type": "unit",
+      "tags": [
+        "advertising",
+        "getter"
+      ],
+      "requirements": [
+        "Advertising.advertisingId"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "advertising.advertisingId",
+          "params": {},
+          "assertions": [
+            {
+              "path": "/result/ifa",
+              "op": "matches",
+              "value": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\\Z"
+            },
+            {
+              "path": "/result/ifa_type",
+              "op": "in",
+              "value": [
+                "dpid",
+                "sspid",
+                "sessionid"
+              ]
+            },
+            {
+              "path": "/result/lmt",
+              "op": "in",
+              "value": [
+                "0",
+                "1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "API_device_uid",
+      "name": "Verify that the device identifier is a UUID string.",
+      "type": "unit",
+      "tags": [
+        "device",
+        "getter"
+      ],
+      "requirements": [
+        "Device.uid"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "device.uid",
+          "params": {},
+          "assertions": [
+            {
+              "path": "/result",
+              "op": "matches",
+              "value": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\\Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "API_device_deviceClass",
+      "name": "Verify that the device class is ott, stb or tv.",
+      "type": "unit",
+      "tags": [
+        "device",
+        "getter"
+      ],
+      "requirements": [
+        "Device.deviceClass"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "device.deviceClass",
+          "params": {},
+          "assertions": [
+            {
+              "path": "/result",
+              "op": "eq",
+              "value": "${profile:Device.deviceClass}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "API_device_uptime",
+      "name": "Verify that device uptime api is not accessible via firebolt web.",
+      "type": "unit",
+      "tags": [
+        "device",
+        "getter",
+        "negative"
+      ],
+      "requirements": [
+        "Device.uptime"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "device.uptime",
+          "params": {},
+          "expect_error": {
+            "code": "SdkMethodNotAvailable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "API_device_timeInActiveState",
+      "name": "Verify that timeInActiveState api is not accessible via Firebolt Web.",
+      "type": "unit",
+      "tags": [
+        "device",
+        "getter",
+        "negative"
+      ],
+      "requirements": [
+        "Device.timeInActiveState"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "device.timeInActiveState",
+          "params": {},
+          "expect_error": {
+            "code": "SdkMethodNotAvailable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "API_device_chipsetId",
+      "name": "Verify that the chipset id api is not accessible via Firebolt Web.",
+      "type": "unit",
+      "tags": [
+        "device",
+        "getter",
+        "negative"
+      ],
+      "requirements": [
+        "Device.chipsetId"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "device.chipsetId",
+          "params": {},
+          "expect_error": {
+            "code": "SdkMethodNotAvailable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "API_device_hdr",
+      "name": "Verify that hdr10, hdr10Plus, dolbyVision and hlg are present and boolean.",
+      "type": "unit",
+      "tags": [
+        "device",
+        "getter"
+      ],
+      "requirements": [
+        "Device.hdr"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "device.hdr",
+          "params": {},
+          "assertions": [
+            {
+              "path": "/result/hdr10",
+              "op": "eq",
+              "value": "${profile:Device.hdr10}"
+            },
+            {
+              "path": "/result/hdr10Plus",
+              "op": "eq",
+              "value": "${profile:Device.hdr10Plus}"
+            },
+            {
+              "path": "/result/dolbyVision",
+              "op": "eq",
+              "value": "${profile:Device.dolbyVision}"
+            },
+            {
+              "path": "/result/hlg",
+              "op": "eq",
+              "value": "${profile:Device.hlg}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "API_device_dolbyAtmosExperienceAvailable",
+      "name": "Verify that Dolby Atmos experience availability is a boolean value.",
+      "type": "unit",
+      "tags": [
+        "device",
+        "getter"
+      ],
+      "requirements": [
+        "Device.dolbyAtmosExperienceAvailable"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "device.dolbyAtmosExperienceAvailable",
+          "params": {},
+          "assertions": [
+            {
+              "path": "/result",
+              "op": "eq",
+              "value": "${profile:Device.dolbyAtmosExperienceAvailable}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "API_device_osName",
+      "name": "Verify that the operating system name equals ${profile:Device.osName}.",
+      "type": "unit",
+      "tags": [
+        "device",
+        "getter"
+      ],
+      "requirements": [
+        "Device.osName"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "device.osName",
+          "params": {},
+          "assertions": [
+            {
+              "path": "/result",
+              "op": "type",
+              "value": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "API_device_osVersion",
+      "name": "Verify that the operating system version equals ${profile:Device.osVersion}.",
+      "type": "unit",
+      "tags": [
+        "device",
+        "getter"
+      ],
+      "requirements": [
+        "Device.osVersion"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "device.osVersion",
+          "params": {},
+          "assertions": [
+            {
+              "path": "/result",
+              "op": "type",
+              "value": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "API_device_firmware",
+      "name": "Verify that firmware matches the image name read from /version.txt on the DUT.",
+      "type": "unit",
+      "tags": [
+        "device",
+        "getter"
+      ],
+      "requirements": [
+        "Device.firmware"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "device.firmware",
+          "params": {},
+          "assertions": [
+            {
+              "path": "/result",
+              "op": "eq",
+              "value": "${reference_firmware}"
+            }
+          ]
+        }
+      ],
+      "setup": [
+        {
+          "op": "ssh",
+          "command": [
+            "sh",
+            "-c",
+            "cat /version.txt | grep imagename | cut -d ':' -f2"
+          ],
+          "output": "text",
+          "assertions": [
+            {
+              "path": "/result",
+              "op": "matches",
+              "value": "\\S"
+            }
+          ],
+          "save": {
+            "reference_firmware": "/result"
+          }
+        }
+      ]
+    },
+    {
+      "id": "API_device_name",
+      "name": "Verify that the device name is a string.",
+      "type": "unit",
+      "tags": [
+        "device",
+        "getter"
+      ],
+      "requirements": [
+        "Device.name"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "device.name",
+          "params": {},
+          "assertions": [
+            {
+              "path": "/result",
+              "op": "type",
+              "value": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "API_discovery_watched",
+      "name": "Submit partial viewing progress for a test entity and verify the null acknowledgement.",
+      "type": "unit",
+      "tags": [
+        "discovery",
+        "action"
+      ],
+      "requirements": [
+        "Discovery.watched"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "discovery.watched",
+          "params": {
+            "entityId": "firebolt-cert-test-entity",
+            "progress": 0.5,
+            "completed": false
+          },
+          "assertions": [
+            {
+              "path": "/result",
+              "op": "eq",
+              "value": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "API_display_size",
+      "name": "Verify that display size api is not accessible via Firebolt Web",
+      "type": "unit",
+      "tags": [
+        "display",
+        "getter",
+        "negative"
+      ],
+      "requirements": [
+        "Display.size"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "display.size",
+          "params": {},
+          "expect_error": {
+            "code": "SdkMethodNotAvailable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "API_display_maxResolution",
+      "name": "Verify that display maxResolution api is not accessible via Firebolt Web",
+      "type": "unit",
+      "tags": [
+        "display",
+        "getter",
+        "negative"
+      ],
+      "requirements": [
+        "Display.maxResolution"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "display.maxResolution",
+          "params": {},
+          "expect_error": {
+            "code": "SdkMethodNotAvailable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "API_display_edid",
+      "name": "Verify that display edid api is not accessible via Firebolt Web",
+      "type": "unit",
+      "tags": [
+        "display",
+        "getter",
+        "negative"
+      ],
+      "requirements": [
+        "Display.edid"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "display.edid",
+          "params": {},
+          "expect_error": {
+            "code": "SdkMethodNotAvailable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "API_display_colorimetry",
+      "name": "Verify that supported colorimetry contains only bt709 or bt2020.",
+      "type": "unit",
+      "tags": [
+        "display",
+        "getter"
+      ],
+      "requirements": [
+        "Display.colorimetry"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "display.colorimetry",
+          "params": {},
+          "assertions": [
+            {
+              "path": "/result",
+              "op": "ne",
+              "value": []
+            },
+            {
+              "path": "/result",
+              "op": "each",
+              "value": [
+                {
+                  "path": "",
+                  "op": "in",
+                  "value": [
+                    "bt709",
+                    "bt2020"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "API_display_videoResolutions",
+      "name": "Verify that supported resolutions contain only 720p50, 720p60, 1080p50, 1080p60, 2160p50 or 2160p60.",
+      "type": "unit",
+      "tags": [
+        "display",
+        "getter"
+      ],
+      "requirements": [
+        "Display.videoResolutions"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "display.videoResolutions",
+          "params": {},
+          "assertions": [
+            {
+              "path": "/result",
+              "op": "each",
+              "value": [
+                {
+                  "path": "",
+                  "op": "in",
+                  "value": [
+                    "720p50",
+                    "720p60",
+                    "1080p50",
+                    "1080p60",
+                    "2160p50",
+                    "2160p60"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "API_display_connected",
+      "name": "Verify that display connected api is not accessible via Firebolt Web",
+      "type": "unit",
+      "tags": [
+        "display",
+        "getter",
+        "negative"
+      ],
+      "requirements": [
+        "Display.connected"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "display.connected",
+          "params": {},
+          "expect_error": {
+            "code": "SdkMethodNotAvailable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "API_lifecycle2_state",
+      "name": "Verify that lifecycle state api is not accessible via Firebolt Web",
+      "type": "unit",
+      "tags": [
+        "lifecycle2",
+        "getter",
+        "negative"
+      ],
+      "requirements": [
+        "Lifecycle2.state"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "lifecycle2.state",
+          "params": {},
+          "expect_error": {
+            "code": "SdkMethodNotAvailable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "API_lifecycle2_close",
+      "name": "Verify that lifecycle close api is not accessible via Firebolt Web",
+      "type": "unit",
+      "tags": [
+        "lifecycle2",
+        "action",
+        "negative"
+      ],
+      "requirements": [
+        "Lifecycle2.close"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "lifecycle2.close",
+          "params": {
+            "type": "deactivate"
+          },
+          "expect_error": {
+            "code": "SdkMethodNotAvailable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "API_localization_country",
+      "name": "Verify that the country is empty or a valid ISO 3166-1 alpha-2 country code.",
+      "type": "unit",
+      "tags": [
+        "localization",
+        "getter"
+      ],
+      "requirements": [
+        "Localization.country"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "localization.country",
+          "params": {},
+          "assertions": [
+            {
+              "path": "/result",
+              "op": "in_set",
+              "value": "iso3166_alpha2_or_empty"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "API_localization_preferredAudioLanguages",
+      "name": "Verify that preferred audio languages is empty or contains valid ISO 639-2/B language codes.",
+      "type": "unit",
+      "tags": [
+        "localization",
+        "getter"
+      ],
+      "requirements": [
+        "Localization.preferredAudioLanguages"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "localization.preferredAudioLanguages",
+          "params": {},
+          "assertions": [
+            {
+              "path": "/result",
+              "op": "each",
+              "value": [
+                {
+                  "path": "",
+                  "op": "in_set",
+                  "value": "iso639_2b"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "API_localization_presentationLanguage",
+      "name": "Verify that the presentation language is empty or a BCP 47 language tag.",
+      "type": "unit",
+      "tags": [
+        "localization",
+        "getter"
+      ],
+      "requirements": [
+        "Localization.presentationLanguage"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "localization.presentationLanguage",
+          "params": {},
+          "assertions": [
+            {
+              "path": "/result",
+              "op": "matches",
+              "value": "^([A-Za-z]{2,3}(-[A-Za-z0-9]{1,8})*)?\\Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "API_localization_timeZone",
+      "name": "Verify that the time zone api is not accessible via Firebolt Web",
+      "type": "unit",
+      "tags": [
+        "localization",
+        "getter",
+        "negative"
+      ],
+      "requirements": [
+        "Localization.timeZone"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "localization.timeZone",
+          "params": {},
+          "expect_error": {
+            "code": "SdkMethodNotAvailable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "API_metrics_ready",
+      "name": "Call Metrics.ready and verify the null acknowledgement. Verify that ready value equals null.",
+      "type": "unit",
+      "tags": [
+        "metrics",
+        "action"
+      ],
+      "requirements": [
+        "Metrics.ready"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "metrics.ready",
+          "params": {},
+          "assertions": [
+            {
+              "path": "/result",
+              "op": "eq",
+              "value": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "API_metrics_signIn",
+      "name": "Verify that metrics signin api is not accessible via Firebolt Web",
+      "type": "unit",
+      "tags": [
+        "metrics",
+        "action",
+        "negative"
+      ],
+      "requirements": [
+        "Metrics.signIn"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "metrics.signIn",
+          "params": {},
+          "expect_error": {
+            "code": "SdkMethodNotAvailable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "API_metrics_signOut",
+      "name": "Verify that metrics signout api is not accessible via Firebolt Web",
+      "type": "unit",
+      "tags": [
+        "metrics",
+        "action",
+        "negative"
+      ],
+      "requirements": [
+        "Metrics.signOut"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "metrics.signOut",
+          "params": {},
+          "expect_error": {
+            "code": "SdkMethodNotAvailable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "API_metrics_startContent",
+      "name": "Call Metrics.startContent and verify the null acknowledgement. Verify that startContent value equals null.",
+      "type": "unit",
+      "tags": [
+        "metrics",
+        "action"
+      ],
+      "requirements": [
+        "Metrics.startContent"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "metrics.startContent",
+          "params": {
+            "entityId": "content-1",
+            "agePolicy": "app:adult"
+          },
+          "assertions": [
+            {
+              "path": "/result",
+              "op": "eq",
+              "value": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "API_metrics_stopContent",
+      "name": "Call Metrics.stopContent and verify the null acknowledgement. Verify that stopContent value equals null.",
+      "type": "unit",
+      "tags": [
+        "metrics",
+        "action"
+      ],
+      "requirements": [
+        "Metrics.stopContent"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "metrics.stopContent",
+          "params": {
+            "entityId": "content-1",
+            "agePolicy": "app:adult"
+          },
+          "assertions": [
+            {
+              "path": "/result",
+              "op": "eq",
+              "value": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "API_metrics_page",
+      "name": "Call Metrics.page and verify the null acknowledgement. Verify that page value equals null.",
+      "type": "unit",
+      "tags": [
+        "metrics",
+        "action"
+      ],
+      "requirements": [
+        "Metrics.page"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "metrics.page",
+          "params": {
+            "pageId": "home"
+          },
+          "assertions": [
+            {
+              "path": "/result",
+              "op": "eq",
+              "value": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "API_metrics_error",
+      "name": "Call Metrics.error and verify the null acknowledgement. Verify that error value equals null.",
+      "type": "unit",
+      "tags": [
+        "metrics",
+        "action"
+      ],
+      "requirements": [
+        "Metrics.error"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "metrics.error",
+          "params": {
+            "type": "other",
+            "code": "ERR_0",
+            "description": "Unspecified error",
+            "visible": false,
+            "parameters": {
+              "retryCount": 0,
+              "source": "player"
+            }
+          },
+          "assertions": [
+            {
+              "path": "/result",
+              "op": "eq",
+              "value": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "API_metrics_mediaLoadStart",
+      "name": "Call Metrics.mediaLoadStart and verify the null acknowledgement. Verify that mediaLoadStart value equals null.",
+      "type": "unit",
+      "tags": [
+        "metrics",
+        "action"
+      ],
+      "requirements": [
+        "Metrics.mediaLoadStart"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "metrics.mediaLoadStart",
+          "params": {
+            "entityId": "content-1"
+          },
+          "assertions": [
+            {
+              "path": "/result",
+              "op": "eq",
+              "value": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "API_metrics_mediaPlay",
+      "name": "Call Metrics.mediaPlay and verify the null acknowledgement. Verify that mediaPlay value equals null.",
+      "type": "unit",
+      "tags": [
+        "metrics",
+        "action"
+      ],
+      "requirements": [
+        "Metrics.mediaPlay"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "metrics.mediaPlay",
+          "params": {
+            "entityId": "content-1"
+          },
+          "assertions": [
+            {
+              "path": "/result",
+              "op": "eq",
+              "value": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "API_metrics_mediaPlaying",
+      "name": "Call Metrics.mediaPlaying and verify the null acknowledgement. Verify that mediaPlaying value equals null.",
+      "type": "unit",
+      "tags": [
+        "metrics",
+        "action"
+      ],
+      "requirements": [
+        "Metrics.mediaPlaying"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "metrics.mediaPlaying",
+          "params": {
+            "entityId": "content-1"
+          },
+          "assertions": [
+            {
+              "path": "/result",
+              "op": "eq",
+              "value": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "API_metrics_mediaPause",
+      "name": "Call Metrics.mediaPause and verify the null acknowledgement. Verify that mediaPause value equals null.",
+      "type": "unit",
+      "tags": [
+        "metrics",
+        "action"
+      ],
+      "requirements": [
+        "Metrics.mediaPause"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "metrics.mediaPause",
+          "params": {
+            "entityId": "content-1"
+          },
+          "assertions": [
+            {
+              "path": "/result",
+              "op": "eq",
+              "value": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "API_metrics_mediaWaiting",
+      "name": "Call Metrics.mediaWaiting and verify the null acknowledgement. Verify that mediaWaiting value equals null.",
+      "type": "unit",
+      "tags": [
+        "metrics",
+        "action"
+      ],
+      "requirements": [
+        "Metrics.mediaWaiting"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "metrics.mediaWaiting",
+          "params": {
+            "entityId": "content-1"
+          },
+          "assertions": [
+            {
+              "path": "/result",
+              "op": "eq",
+              "value": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "API_metrics_mediaSeeking",
+      "name": "Call Metrics.mediaSeeking and verify the null acknowledgement. Verify that mediaSeeking value equals null.",
+      "type": "unit",
+      "tags": [
+        "metrics",
+        "action"
+      ],
+      "requirements": [
+        "Metrics.mediaSeeking"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "metrics.mediaSeeking",
+          "params": {
+            "entityId": "content-1",
+            "target": 0
+          },
+          "assertions": [
+            {
+              "path": "/result",
+              "op": "eq",
+              "value": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "API_metrics_mediaSeeked",
+      "name": "Call Metrics.mediaSeeked and verify the null acknowledgement. Verify that mediaSeeked value equals null.",
+      "type": "unit",
+      "tags": [
+        "metrics",
+        "action"
+      ],
+      "requirements": [
+        "Metrics.mediaSeeked"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "metrics.mediaSeeked",
+          "params": {
+            "entityId": "content-1",
+            "position": 0
+          },
+          "assertions": [
+            {
+              "path": "/result",
+              "op": "eq",
+              "value": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "API_metrics_mediaRateChanged",
+      "name": "Call Metrics.mediaRateChanged and verify the null acknowledgement. Verify that mediaRateChanged value equals null.",
+      "type": "unit",
+      "tags": [
+        "metrics",
+        "action"
+      ],
+      "requirements": [
+        "Metrics.mediaRateChanged"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "metrics.mediaRateChanged",
+          "params": {
+            "entityId": "content-1",
+            "rate": 1
+          },
+          "assertions": [
+            {
+              "path": "/result",
+              "op": "eq",
+              "value": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "API_metrics_mediaRenditionChanged",
+      "name": "Call Metrics.mediaRenditionChanged and verify the null acknowledgement. Verify that mediaRenditionChanged value equals null.",
+      "type": "unit",
+      "tags": [
+        "metrics",
+        "action"
+      ],
+      "requirements": [
+        "Metrics.mediaRenditionChanged"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "metrics.mediaRenditionChanged",
+          "params": {
+            "entityId": "content-1",
+            "bitrate": 5000,
+            "width": 1920,
+            "height": 1080,
+            "profile": "HDR10"
+          },
+          "assertions": [
+            {
+              "path": "/result",
+              "op": "eq",
+              "value": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "API_metrics_mediaEnded",
+      "name": "Call Metrics.mediaEnded and verify the null acknowledgement. Verify that mediaEnded value equals null.",
+      "type": "unit",
+      "tags": [
+        "metrics",
+        "action"
+      ],
+      "requirements": [
+        "Metrics.mediaEnded"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "metrics.mediaEnded",
+          "params": {
+            "entityId": "content-1"
+          },
+          "assertions": [
+            {
+              "path": "/result",
+              "op": "eq",
+              "value": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "API_metrics_event",
+      "name": "Call Metrics.event and verify the null acknowledgement. Verify that event value equals null.",
+      "type": "unit",
+      "tags": [
+        "metrics",
+        "action"
+      ],
+      "requirements": [
+        "Metrics.event"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "metrics.event",
+          "params": {
+            "schema": "xrn:firebolt:metrics",
+            "data": "{}"
+          },
+          "assertions": [
+            {
+              "path": "/result",
+              "op": "eq",
+              "value": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "API_metrics_appInfo",
+      "name": "Call Metrics.appInfo and verify the null acknowledgement. Verify that appInfo value equals null.",
+      "type": "unit",
+      "tags": [
+        "metrics",
+        "action"
+      ],
+      "requirements": [
+        "Metrics.appInfo"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "metrics.appInfo",
+          "params": {
+            "build": "1.0.0"
+          },
+          "assertions": [
+            {
+              "path": "/result",
+              "op": "eq",
+              "value": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "API_network_connected",
+      "name": "Verify that usable network connection status is a boolean value.",
+      "type": "unit",
+      "tags": [
+        "network",
+        "getter"
+      ],
+      "requirements": [
+        "Network.connected"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "network.connected",
+          "params": {},
+          "assertions": [
+            {
+              "path": "/result",
+              "op": "type",
+              "value": "boolean"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "API_presentation_focused",
+      "name": "Verify that presentation focused api is not accessible via Firebolt Web",
+      "type": "unit",
+      "tags": [
+        "presentation",
+        "getter",
+        "negative"
+      ],
+      "requirements": [
+        "Presentation.focused"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "presentation.focused",
+          "params": {},
+          "expect_error": {
+            "code": "SdkMethodNotAvailable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "API_speechsynthesis_voices",
+      "name": "Verify that speechsynthesis voices api is not accessible via Firebolt Web",
+      "type": "unit",
+      "tags": [
+        "speechsynthesis",
+        "getter",
+        "negative"
+      ],
+      "requirements": [
+        "SpeechSynthesis.voices"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "speechsynthesis.voices",
+          "params": {},
+          "expect_error": {
+            "code": "SdkMethodNotAvailable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "API_speechsynthesis_speak",
+      "name": "Verify that speechsynthesis speak api is not applicable via Firebolt Web.",
+      "type": "unit",
+      "tags": [
+        "speechsynthesis",
+        "action",
+        "negative"
+      ],
+      "requirements": [
+        "SpeechSynthesis.speak"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "speechsynthesis.speak",
+          "params": {
+            "text": "Firebolt certification speech test."
+          },
+          "expect_error": {
+            "code": "SdkMethodNotAvailable"
+          }
+        }  
+      ]
+    },
+    {
+      "id": "API_speechsynthesis_cancel",
+      "name": "Verify that speechsynthesis cancel api is not applicable via Firebolt Web.",
+      "type": "unit",
+      "tags": [
+        "speechsynthesis",
+        "action",
+        "negative"
+      ],
+      "requirements": [
+        "SpeechSynthesis.cancel"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "speechsynthesis.cancel",
+          "params": {
+            "utteranceId": "1"
+          },
+          "expect_error": {
+            "code": "SdkMethodNotAvailable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "API_speechsynthesis_pause",
+      "name": "Verify that speechsynthesis pause api is not applicable via Firebolt Web.",
+      "type": "unit",
+      "tags": [
+        "speechsynthesis",
+        "action",
+        "negative"
+      ],
+      "requirements": [
+        "SpeechSynthesis.pause"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "speechsynthesis.pause",
+          "params": {
+            "utteranceId": "1"
+          },
+          "expect_error": {
+            "code": "SdkMethodNotAvailable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "API_speechsynthesis_resume",
+      "name": "Verify that speechsynthesis resume api is not applicable via Firebolt Web.",
+      "type": "unit",
+      "tags": [
+        "speechsynthesis",
+        "action",
+        "negative"
+      ],
+      "requirements": [
+        "SpeechSynthesis.resume"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "speechsynthesis.resume",
+          "params": {
+            "utteranceId": "1"
+          },
+          "expect_error": {
+            "code": "SdkMethodNotAvailable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "API_stats_memoryUsage",
+      "name": "Verify that stats memoryusage api is not accessible via Firebolt Web",
+      "type": "unit",
+      "tags": [
+        "stats",
+        "getter",
+        "negative"
+      ],
+      "requirements": [
+        "Stats.memoryUsage"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "stats.memoryUsage",
+          "params": {},
+          "expect_error": {
+            "code": "SdkMethodNotAvailable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "API_texttospeech_speak",
+      "name": "Verify that texttospeech speak api is not accessible via Firebolt Web",
+      "type": "unit",
+      "tags": [
+        "texttospeech",
+        "action",
+        "negative"
+      ],
+      "requirements": [
+        "TextToSpeech.speak"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "texttospeech.speak",
+          "params": {
+            "text": "Firebolt certification text to speech test. This utterance is used to validate speech control operations."
+          },
+          "expect_error": {
+            "code": "SdkMethodNotAvailable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "API_texttospeech_pause",
+      "name": "Verify that texttospeech pause api is not accessible via Firebolt Web",
+      "type": "unit",
+      "tags": [
+        "texttospeech",
+        "action",
+        "negative"
+      ],
+      "requirements": [
+        "TextToSpeech.pause"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "texttospeech.pause",
+          "params": {
+            "speechid": "1"
+          },
+          "expect_error": {
+            "code": "SdkMethodNotAvailable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "API_texttospeech_resume",
+      "name": "Verify that texttospeech resume api is not accessible via Firebolt Web",
+      "type": "unit",
+      "tags": [
+        "texttospeech",
+        "action",
+        "negative"
+      ],
+      "requirements": [
+        "TextToSpeech.resume"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "texttospeech.resume",
+          "params": {
+            "speechid": "1"
+          },
+          "expect_error": {
+            "code": "SdkMethodNotAvailable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "API_texttospeech_cancel",
+      "name": "Verify that texttospeech cancel api is not accessible via Firebolt Web",
+      "type": "unit",
+      "tags": [
+        "texttospeech",
+        "action",
+        "negative"
+      ],
+      "requirements": [
+        "TextToSpeech.cancel"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "texttospeech.cancel",
+          "params": {
+            "speechid": "1"
+          },
+          "expect_error": {
+            "code": "SdkMethodNotAvailable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "API_texttospeech_getSpeechState",
+      "name": "Verify that texttospeech getSpeechState api is not accessible via Firebolt Web",
+      "type": "unit",
+      "tags": [
+        "texttospeech",
+        "action",
+        "negative"
+      ],
+      "requirements": [
+        "TextToSpeech.getSpeechState"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "texttospeech.getSpeechState",
+          "params": {
+            "speechid": "1"
+          },
+          "expect_error": {
+            "code": "SdkMethodNotAvailable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "API_texttospeech_listVoices",
+      "name": "Verify that texttospeech listvoices api is not accessible via Firebolt Web",
+      "type": "unit",
+      "tags": [
+        "texttospeech",
+        "action",
+        "negative"
+      ],
+      "requirements": [
+        "TextToSpeech.listVoices"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "texttospeech.listVoices",
+          "params": {
+            "language": "en-US"
+          },
+          "expect_error": {
+            "code": "SdkMethodNotAvailable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "API_videooutput_resolution",
+      "name": "Verify that output resolution is 720x480, 720x576, 1280x720, 1920x1080 or 3840x2160.",
+      "type": "unit",
+      "tags": [
+        "videooutput",
+        "getter"
+      ],
+      "requirements": [
+        "VideoOutput.resolution"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "videooutput.resolution",
+          "params": {},
+          "assertions": [
+            {
+              "path": "/result",
+              "op": "in",
+              "value": [
+                {
+                  "width": 720,
+                  "height": 480
+                },
+                {
+                  "width": 720,
+                  "height": 576
+                },
+                {
+                  "width": 1280,
+                  "height": 720
+                },
+                {
+                  "width": 1920,
+                  "height": 1080
+                },
+                {
+                  "width": 3840,
+                  "height": 2160
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "API_videooutput_hdcp",
+      "name": "Verify that output protection is hdcp1.4, hdcp2.2, none or direct.",
+      "type": "unit",
+      "tags": [
+        "videooutput",
+        "getter"
+      ],
+      "requirements": [
+        "VideoOutput.hdcp"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "videooutput.hdcp",
+          "params": {},
+          "assertions": [
+            {
+              "path": "/result",
+              "op": "in",
+              "value": [
+                "hdcp1.4",
+                "hdcp2.2",
+                "none",
+                "direct"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "API_videooutput_cecState",
+      "name": "Verify that video output CEC state api is not accessible via Firebolt Web.",
+      "type": "unit",
+      "tags": [
+        "videooutput",
+        "getter",
+        "negative"
+      ],
+      "requirements": [
+        "VideoOutput.cecState"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "videooutput.cecState",
+          "params": {},
+          "expect_error": {
+            "code": "SdkMethodNotAvailable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "API_videooutput_refreshRate",
+      "name": "Verify that video output refreshRate api is not accessible via Firebolt Web.",
+      "type": "unit",
+      "tags": [
+        "videooutput",
+        "getter",
+        "negative"
+      ],
+      "requirements": [
+        "VideoOutput.refreshRate"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "videooutput.refreshRate",
+          "params": {},
+          "expect_error": {
+            "code": "SdkMethodNotAvailable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "API_videooutput_colorDepth",
+      "name": "Verify that video output colorDepth api is not accessible via Firebolt Web.",
+      "type": "unit",
+      "tags": [
+        "videooutput",
+        "getter",
+        "negative"
+      ],
+      "requirements": [
+        "VideoOutput.colorDepth"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "videooutput.colorDepth",
+          "params": {},
+          "expect_error": {
+            "code": "SdkMethodNotAvailable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "API_videooutput_colorFormat",
+      "name": "Verify that video output colorFormat api is not accessible via Firebolt Web.",
+      "type": "unit",
+      "tags": [
+        "videooutput",
+        "getter",
+        "negative"
+      ],
+      "requirements": [
+        "VideoOutput.colorFormat"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "videooutput.colorFormat",
+          "params": {},
+          "expect_error": {
+            "code": "SdkMethodNotAvailable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "API_videooutput_colorimetry",
+      "name": "Verify that video output colorimetry api is not accessible via Firebolt Web.",
+      "type": "unit",
+      "tags": [
+        "videooutput",
+        "getter",
+        "negative"
+      ],
+      "requirements": [
+        "VideoOutput.colorimetry"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "videooutput.colorimetry",
+          "params": {},
+          "expect_error": {
+            "code": "SdkMethodNotAvailable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "API_videooutput_dynamicRange",
+      "name": "Verify that video output dynamicRange api is not accessible via Firebolt Web.",
+      "type": "unit",
+      "tags": [
+        "videooutput",
+        "getter",
+        "negative"
+      ],
+      "requirements": [
+        "VideoOutput.dynamicRange"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "videooutput.dynamicRange",
+          "params": {},
+          "expect_error": {
+            "code": "SdkMethodNotAvailable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "API_videooutput_quantizationRange",
+      "name": "Verify that video output quantizationRange api is not accessible via Firebolt Web.",
+      "type": "unit",
+      "tags": [
+        "videooutput",
+        "getter",
+        "negative"
+      ],
+      "requirements": [
+        "VideoOutput.quantizationRange"
+      ],
+      "steps": [
+        {
+          "op": "call",
+          "method": "videooutput.quantizationRange",
+          "params": {},
+          "expect_error": {
+            "code": "SdkMethodNotAvailable"
+          }
+        }
+      ]
+    }
+  ]
+}

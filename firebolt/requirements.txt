@@ -1,0 +1,5 @@
+pytest==9.1.1
+httpx==0.28.1
+websockets==17.4
+PyYAML==6.0.4
+jsonschema==4.26.0
