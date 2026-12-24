@@ -49,7 +49,7 @@ TDK handles test execution and device selection. The TDK integration starts the 
 4. **Run the suite from TDK.** Select the Firebolt TDK test that invokes the `firebolt_run_suite` step and run it against the configured DUT. Pass `firebolt_api_validation.json` as the `suitename` parameter; TDK resolves it under `fileStore/firebolt/testSuites/`. The app package must be installed before this step; use the TDK Firebolt app-install step if it is not already installed.
 
 
-## Run from a terminal
+## Standalone
 
 These steps run pytest directly on a Linux host. They do not require TDK.
 
@@ -116,5 +116,5 @@ Reports are written to `firebolt_report_directory`, including JSON, HTML, and a 
 | Web app build fails | Confirm Node.js/npm versions and that npm dependencies can be installed from the host. |
 | Tests fail although the API responds | Review the assertion failure in the report and confirm the DUT profile matches the device's actual capability/value. |
 
-For app UI navigation, launch parameters, and report publishing, see the [web app documentation](firebolt_webapp/README.md).
+For app UI navigation, launch parameters, and report publishing, see the [web app documentation](firebolt/firebolt_webapp/README.md).
 
