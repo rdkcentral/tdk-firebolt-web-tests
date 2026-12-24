@@ -46,7 +46,7 @@ ASSERTION = object_schema({
     "path": {"type": "string"},
     "op": {"enum": ["eq", "ne", "exists", "not_exists", "contains", "matches",
                      "lt", "le", "gt", "ge", "range", "approx", "type", "in", "each",
-                     "display_size", "network_statistics", "in_set"]},
+                     "in_set"]},
     "value": {},
     "tolerance": {"type": "number", "minimum": 0},
 }, ("path", "op"))
@@ -293,7 +293,7 @@ def validate_steps(steps: list[dict]) -> None:
         if operation == "command" and step["task"] == "runTest" and not step.get("assertions"):
             raise ValueError("Firebolt runTest requires explicit assertions on its nested suite report")
         for assertion in step.get("assertions", []):
-            if assertion["op"] not in ("exists", "not_exists", "network_statistics") and "value" not in assertion:
+            if assertion["op"] not in ("exists", "not_exists") and "value" not in assertion:
                 raise ValueError(f"{assertion['op']} assertion requires value")
             if assertion["path"] and not assertion["path"].startswith("/"):
                 raise ValueError("Assertion paths must be JSON pointers")
@@ -303,14 +303,6 @@ def validate_steps(steps: list[dict]) -> None:
                 raise ValueError("tolerance applies only to approx assertions")
             if assertion["op"] == "range":
                 range_bounds(assertion["value"])
-            if assertion["op"] == "display_size":
-                context = assertion["value"]
-                if not isinstance(context, dict) or set(context) != {"display_connected"}:
-                    raise ValueError("display_size requires display_connected context")
-                connected = context["display_connected"]
-                if not (isinstance(connected, bool) or
-                        isinstance(connected, str) and re.fullmatch(r"\$\{[^{}]+\}", connected)):
-                    raise ValueError("display_size display_connected must be boolean or a captured value")
             if assertion["op"] == "type" and assertion["value"] not in (
                     "boolean", "integer", "number", "string", "object", "array", "null"):
                 raise ValueError("type assertion requires a supported JSON type")

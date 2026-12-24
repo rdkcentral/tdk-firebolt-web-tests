@@ -344,21 +344,6 @@ def assertions(value: Any, rules: list[dict], show_values: bool = False, hidden_
                 passed = (not isinstance(actual, bool) and isinstance(actual, (int, float))
                           and lower <= actual <= upper)
                 problem = f"expected {path} between {shown(lower)} and {shown(upper)} inclusive{found}"
-            elif operation == "display_size":
-                width = actual.get("width") if isinstance(actual, dict) else None
-                height = actual.get("height") if isinstance(actual, dict) else None
-                context_valid = isinstance(expected["display_connected"], bool)
-                dimensions_valid = all(not isinstance(dimension, bool) and isinstance(dimension, int)
-                                       and dimension > 0 for dimension in (width, height))
-                if not context_valid:
-                    raise ValueError("display_size requires a boolean connection state")
-                if not expected["display_connected"]:
-                    raise AssertionError(
-                        "No TV is connected to the DUT (Display.connected is false). "
-                        "Connect a TV and rerun this test."
-                    )
-                passed = dimensions_valid
-                problem = f"expected {path} to have positive integer dimensions when a TV is connected{found}"
             elif operation in ("eq", "ne"):
                 passed = equal(actual, expected) == (operation == "eq")
                 problem = (f"expected {path} == {shown(expected)}{found}" if operation == "eq" else
@@ -556,13 +541,6 @@ def read_profile(path: Path) -> dict:
             names.add(name.lower())
             apis[name] = (value if isinstance(value, dict) and set(value) == {"skip"}
                           else {"expected": value})
-    for name, settings in apis.items():
-        if name.lower() in ("display.maxresolution", "display.size") and isinstance(
-                settings.get("expected"), str):
-            dimensions = re.fullmatch(r"([1-9][0-9]*)x([1-9][0-9]*)", settings["expected"])
-            if dimensions is None:
-                raise ValueError(f"{path.name}: {name} must use positive WIDTHxHEIGHT dimensions, such as 1920x1080")
-            settings["expected"] = {"width": int(dimensions[1]), "height": int(dimensions[2])}
     validate(normalized, PROFILE, "DUT unit profile")
     return normalized
 

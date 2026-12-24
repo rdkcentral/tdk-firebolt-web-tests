@@ -51,7 +51,7 @@ from .transport import Device, ProtocolError
 LIST_METHOD = "org.rdk.AppPackageManager.listPackages"
 FALLBACK_LIST_METHOD = "org.rdk.AppManager.getInstalledApps"
 INSTALL_METHOD = "org.rdk.AppPackageManager.install"
-INSTALL_VERSION = "0.3.2"
+INSTALL_VERSION = "0.1.0"
 UNINSTALL_METHOD = "org.rdk.AppPackageManager.uninstall"
 ADDRESSES_METHOD = "DeviceInfo.1.addresses"
 STATE_ENV = "FIREBOLT_CERT_STATE_DIR"

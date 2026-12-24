@@ -260,10 +260,6 @@ def describe_check(rule: dict, root: str = "The response") -> str:
         sets = {"iso639_2b": "a valid ISO 639-2/B language code",
                 "iso3166_alpha2_or_empty": "a valid ISO 3166-1 alpha-2 country code or an empty string"}
         check = "be " + sets.get(expected, f"a valid value from {value}")
-    elif operation == "display_size":
-        check = "have positive integer width and height, with a TV connected"
-    elif operation == "network_statistics":
-        check = "contain network statistics with valid integer or null measurements and valid numeric ranges"
     else:
         checks = {
             "eq": f"equal {value}", "ne": f"not equal {value}",
